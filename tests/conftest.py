@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 os.environ.setdefault("STRIPE_MODE", "stub")
 
-from app import db, stripe_client  # noqa: E402
+from app import db, rate_limit, stripe_client  # noqa: E402
 from app.main import app  # noqa: E402
 
 
@@ -18,6 +18,7 @@ from app.main import app  # noqa: E402
 def client():
     db.reset()
     stripe_client.reset_stub()
+    rate_limit.reset()
     # a customer (1), a second customer (2), finance (3), admin (4)
     db.create_user(1, "customer")
     db.create_user(2, "customer")
