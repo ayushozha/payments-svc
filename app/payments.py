@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 from app import db, stripe_client
 from app.auth import current_user_id
+from app.rate_limit import enforce_rate_limit
 
 router = APIRouter()
 
@@ -28,7 +29,7 @@ def serialize(payment):
 
 
 @router.post("/payments", status_code=201)
-def create_payment(body: PaymentIn, user_id: int = Depends(current_user_id)):
+def create_payment(body: PaymentIn, user_id: int = Depends(enforce_rate_limit)):
     refundable = (
         body.refundable
         if body.refundable is not None
