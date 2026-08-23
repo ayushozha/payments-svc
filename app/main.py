@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app import accounts, admin, db, payments
+from app import accounts, admin, db, payments, refunds
 
 
 @asynccontextmanager
@@ -15,6 +15,7 @@ app = FastAPI(title="payments-svc", lifespan=lifespan)
 
 app.include_router(payments.router)
 app.include_router(accounts.router)
+app.include_router(refunds.router)
 app.include_router(admin.router)
 
 
